@@ -1,0 +1,799 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batch Rename — LightTreeFM</title>
+<meta name="description" content="LightTreeFM for classic AmigaOS · Batch Rename">
+<link rel="stylesheet" href="utilities.css">    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #080b12;
+            color: #e2e8f0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+        code, pre, .font-mono {
+            font-family: Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+        }
+        
+        /* Typography legibility enhancements */
+        h1, h2, h3, h4, h5, h6 {
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            letter-spacing: 0;
+            line-height: 1.65;
+        }
+        
+        /* Glassmorphic elements */
+        .glass-nav {
+            background: rgba(8, 11, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Subtle scanline effect on hero banner */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Active navigation highlighting */
+        .nav-item.active {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body id="top"><header class="mast"><div class="wrap bar"><a href="index.html"><img src="IMAGES/logo.png" width="148" alt="LightTreeFM"></a><nav id="menu"><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav><a class="download" href="https://dsavioni.itch.io/lighttreefm" target="_blank" rel="noopener">Download <span>↗</span></a><button aria-controls="menu" aria-expanded="false" id="burger" aria-label="Menu">☰</button></div></header>
+<main class="wrap inner"><a class="tag" href="features.html">← All features</a>    <section id="rename" class="scroll-mt-24 mb-16 md:mb-24">
+        <div class="p-2 sm:p-4 md:p-10 relative">
+
+            <!-- Section Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800/80 pb-6 mb-8 relative z-10">
+                <div class="flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent border border-amber-500/30 flex items-center justify-center font-mono font-extrabold text-lg text-amber-400 shadow-inner">
+                        02
+                    </span>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Visual Multi Rename Engine</h1>
+                    </div>
+                </div>
+                <a href="#top" class="text-xs font-mono text-gray-400 hover:text-amber-400 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-gray-900/80 border border-gray-800 hover:border-amber-500/40">
+                    <span>Top</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </a>
+            </div>
+
+            <!-- Visual Screenshots Showcase (Immediately Visible) -->
+            <div class="relative z-10 mb-8">
+                
+        <div class="mt-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('2 Visual Batch Rename/Visual Batch Rename Name.jpg', 'Base Name Transformations &amp; Pattern Search/Replace')">
+            <img src="IMAGES/2 Visual Batch Rename/Visual Batch Rename Name.jpg" 
+                 alt="Base Name Transformations &amp; Pattern Search/Replace" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Base Name</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Base Name Transformations &amp; Pattern Search/Replace">Base Name Transformations &amp; Pattern Search/Replace</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Base Name</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('2 Visual Batch Rename/Visual Batch Rename extension.jpg', 'Extension Management, Normalisation &amp; Case Rules')">
+            <img src="IMAGES/2 Visual Batch Rename/Visual Batch Rename extension.jpg" 
+                 alt="Extension Management, Normalisation &amp; Case Rules" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Extension</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Extension Management, Normalisation &amp; Case Rules">Extension Management, Normalisation &amp; Case Rules</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Extension</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('2 Visual Batch Rename/Visual Batch Rename prefix.jpg', 'Prefix Rules, Enclosing Characters &amp; Numeric Padding')">
+            <img src="IMAGES/2 Visual Batch Rename/Visual Batch Rename prefix.jpg" 
+                 alt="Prefix Rules, Enclosing Characters &amp; Numeric Padding" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Prefix</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Prefix Rules, Enclosing Characters &amp; Numeric Padding">Prefix Rules, Enclosing Characters &amp; Numeric Padding</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Prefix</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('2 Visual Batch Rename/Visual Batch Rename suffix.jpg', 'Suffix Rules, Counter Stepping &amp; Collision Detection')">
+            <img src="IMAGES/2 Visual Batch Rename/Visual Batch Rename suffix.jpg" 
+                 alt="Suffix Rules, Counter Stepping &amp; Collision Detection" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Suffix</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Suffix Rules, Counter Stepping &amp; Collision Detection">Suffix Rules, Counter Stepping &amp; Collision Detection</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Suffix</span>
+        </div>
+    </div>
+    
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Faithful Documentation Extracted from DOCX -->
+            <div class="relative z-10 pt-4 border-t border-gray-800/60">
+                
+
+                <div id="docs-content-rename" class="docs-content mt-4 p-5 md:p-8 rounded-2xl bg-[#0c101c]/75 border border-gray-800/60 docx-content transition-all duration-300">
+                    
+                    <div class="mt-10 mb-4 pb-2 border-b border-gray-800/80 flex items-center gap-3">
+                        <span class="w-2 h-6 bg-gradient-to-b from-amber-400 to-orange-500 rounded-sm"></span>
+                        <h3 class="text-xl md:text-2xl font-bold text-white tracking-tight">Visual Multi Rename</h3>
+                    </div>
+
+                    <p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Visual Multi Rename makes renaming large groups of files and drawers fast, clear and safe.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Select multiple items and LightTreeFM opens a dedicated visual renaming tool where you can preview the new names before applying any changes. It is designed to handle anything from a few files to very large selections while checking for name conflicts and helping prevent mistakes.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The operation is applied safely, with built-in recovery in case something goes wrong, and LightTreeFM automatically refreshes the affected drawer when the rename is complete.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Support for very large selections is already implemented; final testing on low-end Amiga configurations is still in progress.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Selection capture rules
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Batch rename requires:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">at least two selected real files or drawers;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">all targets in the same canonical real drawer;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">valid AmigaDOS component names;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">sources still present at capture and validation time;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">no search-result context;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">no TreeDuo context;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">no archive or ADF virtual row;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">no explicit object plus its .info companion selected as two independent targets.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The main application performs a two-pass, streaming request capture with a selection signature. The module revalidates the manifest and filesystem before authorising any mutation.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Four-zone rename model
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The UI separates a component into four independently enabled/configured zones:</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">1. <strong class="text-white font-semibold">Prefix</strong>;</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">2. <strong class="text-white font-semibold">Name</strong> (base name);</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">3. <strong class="text-white font-semibold">Suffix</strong>;</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">4. <strong class="text-white font-semibold">Extension</strong>.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Zones retain their configured values when disabled, allowing users to compare combinations without retyping rules.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Prefix and suffix
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Prefix and Suffix can add:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">fixed text;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">a separator;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">a numeric sequence;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">an alphabetic sequence;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">configurable start;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">positive or negative step where representable;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">explicit numeric width with overflow validation;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">upper- or lower-case letter sequence behaviour.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Sequence output is deterministic by source row/order and is generated by the same transform engine used by preview and apply.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Base-name operations
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Name supports:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Keep</strong> — preserve the current base name;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Entire/New</strong> — replace the complete base with entered text/sequence;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Replace</strong> — literal Find/With substitution;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Remove</strong> — remove the base portion according to the active rule;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Mask</strong> — positional pattern transform;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">case Keep, Lower, Upper or Capitalize;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Require all, which blocks rows where the required operation does not match;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">an optional sequence and separator where the active mode supports it.</div>
+                    </li>
+</ul>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Positional mask
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Mask operates on the base name, not the extension. Its pattern semantics are:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">- preserves the corresponding source character;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">* replaces the corresponding position;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">position can be Start, Anywhere or End;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">replacement can be Text, Number, Letters or Remove;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Number and Letters reuse the sequence Start/Step configuration;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">malformed, incomplete, ambiguous or non-matching masks produce specific diagnostics.</div>
+                    </li>
+</ul>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Replace plus Add Mask
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Replace can enable a second atomic Mask stage:</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">original base → literal Replace → secondary Mask → case → affixes → extension</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The combined row is atomic. If Find does not match, Mask is not applied. If Replace succeeds but the required Mask fails, the provisional Replace is also discarded for that row. Diagnostics distinguish find-not-found, mask-not- matched, ambiguous mask and invalid mask. Start and End are available for the secondary mask; Anywhere remains exclusive to full Mask mode.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Extension operations
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Extension supports:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Keep;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">replace only an existing extension;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">replace or add an extension;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">remove extension;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">lower-case extension;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">upper-case extension.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The extension is processed separately from the base so name masks and case rules do not accidentally consume the dot suffix.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Live preview and editor UX
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The window provides:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Current and New columns;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">scrolling over the real selection rather than a demonstration table;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">a scrollbar whose logical range supports counts beyond signed WORD display limits;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">counters for Ready, Unchanged, Not applicable and blocking/error rows;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">per-row diagnostics;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">zone tabs and focused editable fields;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">responsive field-only/new-name/footer redraws rather than full-window redraw on every key;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Classic and Scalable layouts;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Public and owned-screen routing;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">configured system or custom font handoff;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Esc/Cancel handling;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Proceed enabled only for a current, completely validated, error-free plan with at least one actual change.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Large selections use visible-row preview caching and cooperative work quanta so capture, evaluation and preflight can service refresh events and update the main application&#x27;s activity feedback.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Preflight and collision engine
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Before Proceed, every planned source, companion, temporary and destination is validated. The engine detects or blocks:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">invalid transformed names;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">no-op/unchanged rows;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">required transforms that did not match;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">missing or changed sources;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">file/drawer identity changes;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">internal destination collisions;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">collisions with existing external objects;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">.info companion collisions;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">temporary-name collisions;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">case-only renames;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">rename chains;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">swaps;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">duplicate source or destination identities.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Normalised case-insensitive hash indexes keep collision work approximately linear rather than comparing every row with every other row.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Transaction, cancellation and rollback
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Apply uses a two-phase temporary-name transaction so swaps, chains and case-only renames can be performed safely. Associated .info companions follow their object without being exposed as duplicate user rows.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Cancellation policy depends on phase:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">before mutation, Cancel stops without changes;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">during the two rename phases, Cancel asks for confirmation and initiates rollback;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">during rollback/final verification, closing controls remain disabled until the outcome is known.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The final outcome is one of:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">complete commit;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">verified rollback;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">failure with changes rolled back;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">explicit recovery report when complete rollback cannot be guaranteed.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Recovery output is streamed to a temporary file, receives a complete framing marker, is closed and then atomically installed. There is no former fixed 12-KiB report ceiling. Temporary recovery files are removed after open, write, close or install failures.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Completion report
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The terminal summary reports counts such as:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">committed;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">unchanged;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">not applicable;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">failed;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">rolled back;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">recovery report present.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The requester uses the same effective font as the Multi Rename window, scales its padding and height, uses neutral theme roles rather than selection blue, and returns to the still-open editor after OK where the outcome permits further editing.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Count model and practical limits
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The old product-specific 63-item cap has been removed. The current protocol and module use streamed manifests, ULONG counts and dynamic compact state, with a technical upper boundary inherited from the general WORD-indexed file list and protocol representation rather than an advertised “unlimited” promise.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Documented synthetic and fixture coverage includes 64, 255 and 1000 rows. The release claim for large real selections remains conditional on the final target RAM, stack, time, cleanup, rollback and recovery qualification described above.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+<div class="pair"><a href="features.html">All features</a><a href="treeduo.html">Next · TreeDuo →</a></div></main>
+<footer class="base"><div class="wrap"><div class="pair"><a href="index.html"><img width="140" src="IMAGES/logo.png" alt="LightTreeFM"></a><a href="https://docs.google.com/forms/d/e/1FAIpQLSf4J2y-cCjuUn6z6jbMKQbcXn7LhNARLKhxj7a7uVICdVhjmQ/viewform?usp=sharing" target="_blank" rel="noopener">Support ↗</a></div><nav><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav>            <p class="text-gray-500 max-w-xl mx-auto">
+                Built natively for Commodore Amiga machines (AmigaOS 2.05 to 3.9+, MC68000 through 68060, RTG). Single unified executable with dynamic hardware capability checks.
+            </p>
+            <div class="text-[11px] text-gray-600 pt-4 border-t border-gray-900">
+                Generated from the authentic product documentation and original catalog assets.
+            </div> </div></footer>
+<!-- INTERACTIVE FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 md:p-8 transition-opacity duration-300" onclick="closeLightbox(event)">
+        <!-- Top Bar -->
+        <div class="w-full flex items-center justify-between text-white pb-4 border-b border-gray-800/80" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span id="lightbox-caption" class="text-sm md:text-base font-semibold text-gray-200">Screenshot Preview</span>
+            </div>
+            <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Center Image Display -->
+        <div class="relative flex-1 w-full max-h-[82vh] flex items-center justify-center p-2 my-auto" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged screenshot" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-gray-800" />
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="w-full flex items-center justify-between pt-3 border-t border-gray-800/80 text-xs text-gray-400 font-mono" onclick="event.stopPropagation()">
+            <span>Press <kbd class="px-1.5 py-0.5 rounded bg-gray-800 text-gray-300">ESC</kbd> to close</span>
+            <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-black font-semibold hover:bg-amber-400 transition-colors">Close View</button>
+        </div>
+    </div>
+
+    <!-- CLIENT JAVASCRIPT -->
+    <script>
+        // Image error handler for portable single-file execution
+        function handleImgError(img) {
+            if (img.dataset.fallbackTried) return;
+            img.dataset.fallbackTried = "true";
+            let src = img.getAttribute("src");
+            if (src.startsWith("IMAGES/")) {
+                img.src = src.substring(7);
+            } else {
+                img.src = "IMAGES/" + src;
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Lightbox controller
+        function openLightbox(imgPath, caption) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const captionEl = document.getElementById("lightbox-caption");
+
+            let targetSrc = imgPath.startsWith("IMAGES/") ? imgPath : "IMAGES/" + imgPath;
+            img.src = targetSrc;
+            img.dataset.fallbackTried = "";
+            img.onerror = function() { handleImgError(this); };
+            captionEl.textContent = caption || "LightTreeFM Screenshot";
+            
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target && e.target.closest('#lightbox-img')) return;
+            const modal = document.getElementById("lightbox-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+
+        // Themes tab switcher
+        function switchThemeTab(tabId) {
+            const tabs = ['mosaics', 'dark', 'light'];
+            tabs.forEach(t => {
+                const el = document.getElementById('theme-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        // Scrollspy for active nav link
+        const sectionsElements = document.querySelectorAll("section[id]");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sectionsElements.forEach((section) => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + current) {
+                    item.classList.add("active");
+                }
+            });
+        });
+
+        </script></body></html>

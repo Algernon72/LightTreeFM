@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>News — LightTreeFM</title>
+<meta name="description" content="LightTreeFM for classic AmigaOS · News">
+<link rel="stylesheet" href="utilities.css">    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #080b12;
+            color: #e2e8f0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+        code, pre, .font-mono {
+            font-family: Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+        }
+        
+        /* Typography legibility enhancements */
+        h1, h2, h3, h4, h5, h6 {
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            letter-spacing: 0;
+            line-height: 1.65;
+        }
+        
+        /* Glassmorphic elements */
+        .glass-nav {
+            background: rgba(8, 11, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Subtle scanline effect on hero banner */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Active navigation highlighting */
+        .nav-item.active {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style>
+    <style>
+        .news-article p { margin-top: 16px; text-align: justify; font-size: 15px; color: #cbd5e1; }
+        .news-article .news-date { margin-top: 8px; text-align: left; font-size: 12px; color: #9ca3af; }
+        .news-article strong { color: #f1f5f9; font-weight: 600; }
+        .news-passage { display: flow-root; margin-top: 20px; }
+        .news-passage p:first-of-type { margin-top: 0; }
+        .news-photo { float: right; width: 46%; margin: 0 0 12px 20px; }
+        .news-photo-left { float: left; margin: 0 20px 12px 0; }
+        .news-photo img { width: 100%; height: auto; border: 1px solid #374151; border-radius: 8px; }
+        .news-photo a { display: block; cursor: zoom-in; }
+        .news-photo figcaption { font-size: 11px; color: #9ca3af; margin-top: 6px; text-align: left; }
+        .news-illustration { margin-top: 20px; }
+        .news-illustration a { display: block; cursor: zoom-in; }
+        .news-illustration img { display: block; width: 100%; height: auto; border: 1px solid #374151; border-radius: 8px; }
+        .news-illustration figcaption { margin-top: 6px; font-size: 11px; color: #9ca3af; text-align: left; }
+        .news-illustration-cycle { max-width: 198px; }
+        .news-illustration-progress { max-width: 651px; }
+        .news-closing { padding: 16px; border-left: 2px solid #fbbf24; background: rgba(245,158,11,.07); }
+        @media (max-width: 1023px) { .news-photo, .news-photo-left { float: none; width: 100%; margin: 0 0 16px; } }</style><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body id="top"><header class="mast"><div class="wrap bar"><a href="index.html"><img src="IMAGES/logo.png" width="148" alt="LightTreeFM"></a><nav id="menu"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="videos.html" >Videos</a><a href="news.html" aria-current="page">News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav><a class="download" href="https://dsavioni.itch.io/lighttreefm" target="_blank" rel="noopener">Download <span>↗</span></a><button aria-controls="menu" aria-expanded="false" id="burger" aria-label="Menu">☰</button></div></header>
+<main class="wrap inner journal"><div class="tag">Development journal</div><h1 class="headline">Latest news<span>.</span></h1><article id="image-viewer" class="news-article" aria-labelledby="image-viewer-news-title">
+                        <span class="inline-block rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300 mb-3">DEVELOPMENT UPDATE</span>
+                        <h2 id="image-viewer-news-title" class="text-lg sm:text-xl font-bold text-white">LightTreeFM – Internal Image Viewer Development Update!</h2>
+                        <p class="news-date">Published on <time datetime="2026-10-30">30 October 2026</time></p>
+                        <p>Development of LightTreeFM's built-in image viewer is progressing nicely, and it's becoming a much more capable part of the file manager!</p>
+                        <p>The goal is to provide a <strong>fast, lightweight and fully integrated image viewing experience</strong>, from classic Amiga systems to modern RTG configurations, without relying on external viewers.</p>
+                        <figure class="news-illustration">
+                            <a href="IMAGES/news/internal-image-viewer-v1-2219.png" onclick="openLightbox('news/internal-image-viewer-v1-2219.png', 'LightTreeFM v1.2219: multiple independent image viewer windows on an RTG Workbench'); return false;" aria-label="Enlarge screenshot of the internal image viewer on RTG Workbench">
+                                <img src="IMAGES/news/internal-image-viewer-v1-2219.png" width="1925" height="1078" alt="LightTreeFM v1.2219 on an RTG Workbench, displaying five independent image viewer windows with classic Amiga artwork and zoom controls" loading="lazy" />
+                            </a>
+                            <figcaption>LightTreeFM v1.2219 running several independent image viewer windows simultaneously on an RTG Workbench.</figcaption>
+                        </figure>
+                        <h4 class="mt-6 text-base font-bold text-white">Current features include</h4>
+                        <ul class="mt-4 list-disc pl-5 space-y-3 text-[15px] text-slate-300">
+                            <li><strong>Multiple image formats</strong> – Support for IFF ILBM, HAM6, HAM8, PNG, JPEG and GIF, with display capabilities depending on the available chipset.</li>
+                            <li><strong>Native Amiga display modes</strong> – Support for OCS/ECS and AGA, including HAM display modes, with dedicated rendering paths and colour conversion where required.</li>
+                            <li><strong>RTG support</strong> – Image viewing on graphics-card-equipped Amigas, taking advantage of higher resolutions and colour depths.</li>
+                            <li><strong>Multiple viewer instances</strong> – Open several images simultaneously in independent windows on RTG screens, as shown in the screenshot.</li>
+                            <li><strong>Zoom controls</strong> – Convenient zoom-in, zoom-out and 1:1 viewing options directly from the viewer interface.</li>
+                            <li><strong>Aspect ratio handling</strong> – Image dimensions and display proportions are managed to preserve the intended appearance.</li>
+                            <li><strong>Classic Amiga graphics</strong> – Support for traditional Amiga image formats, including HAM artwork.</li>
+                            <li><strong>Performance-focused development</strong> – Ongoing work on decoding speed, memory efficiency and optimised rendering, particularly for classic 68000-based machines.</li>
+                        </ul>
+                        <h4 class="mt-6 text-base font-bold text-white">Designed for classic Amiga hardware</h4>
+                        <p>One of the main challenges is keeping the viewer usable on modest configurations while also taking advantage of faster CPUs, AGA and RTG hardware when available.</p>
+                        <p>The viewer is being developed as an integrated LightTreeFM component, maintaining the project's philosophy: modern functionality without forgetting the limitations of the original Amiga machines.</p>
+                        <h4 class="mt-6 text-base font-bold text-white">Still a work in progress!</h4>
+                        <p>There's more optimisation, testing and refinement ahead, especially for image decoding performance and native chipset rendering.</p>
+                        <p>More updates coming as development continues!</p>
+                        <p class="news-closing"><strong>LightTreeFM – Bringing modern file management to classic Amiga systems.</strong></p>
+                    </article>
+<article id="latest" class="news-article" aria-labelledby="latest-news-title">
+                        <span class="inline-block rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300 mb-3">DEVELOPMENT UPDATE</span>
+                        <h2 id="latest-news-title" class="text-lg sm:text-xl font-bold text-white">LightTreeFM Development Update</h2>
+                        <p class="news-date">Published on <time datetime="2026-10-03">3 October 2026</time></p>
+                        <p>The latest round of work on LightTreeFM has focused less on adding large new features and more on making the existing system cleaner, more predictable, and easier to maintain.</p>
+                        <p>One of the main changes is a revision of the <strong>unified archive resolver</strong>.</p>
+                        <figure class="news-illustration">
+                            <a href="IMAGES/news/unified-archive-resolver-v2.png" onclick="openLightbox('news/unified-archive-resolver-v2.png', 'Unified archive resolver: before and after refactoring'); return false;" aria-label="Enlarge diagram of the unified archive resolver">
+                                <img src="IMAGES/news/unified-archive-resolver-v2.png" width="1920" height="819" alt="Before and after refactoring: fragmented archive checks replaced by a single resolver for LHA, LZX and ZIP" loading="lazy" />
+                            </a>
+                            <figcaption>The unified archive resolver before and after refactoring.</figcaption>
+                        </figure>
+                        <p><strong>Archive creation</strong> now relies on a clearer <strong>single decision path</strong> when choosing between normal and low-memory operation. Previously, some parts of the archive system could perform their own memory checks and reach slightly different conclusions. The new approach keeps that decision centralized and consistent across LHA, LZX and ZIP operations.</p>
+                        <p>This resolver became necessary to fix an architectural problem that dates back to the early stages of the project. LightTreeFM is essentially my first “serious” software project, and some of the original archive logic grew gradually as new cases, exceptions and memory checks were added. What initially worked well enough eventually became too fragmented, with different parts of the code making similar decisions independently. This is also one of the lessons I have learned from vibe coding. It can be an extremely powerful way to turn ideas into real software, especially for someone who is not a professional programmer, but it also has its traps.</p>
+                        <p>When a project grows, it is very easy to keep adding fixes and new branches without immediately seeing the architectural debt being created underneath. AI can help write the code, but it does not remove the need to understand the system, question previous choices and sometimes stop adding features in order to redesign something properly.</p>
+                        <p>This also made it possible to remove some older code that had accumulated during development. Several diagnostic and development-oriented sections were still present even though they were no longer required by the current architecture. This declunking work helps reduce duplication, simplifies the codebase, and keeps the release build focused on what is actually needed.</p>
+                        <p>The left panel navigation has also received a small but useful usability improvement. <strong>The new cycle button</strong> makes it easier to switch between the available panel contents without adding extra controls or taking up more interface space.</p>
+                        <figure class="news-illustration news-illustration-cycle">
+                            <a href="IMAGES/news/navigation-cycle.png" onclick="openLightbox('news/navigation-cycle.png', 'The new left-panel cycle button'); return false;" aria-label="Enlarge screenshot of the new left-panel cycle button">
+                                <img src="IMAGES/news/navigation-cycle.png" width="198" height="270" alt="Left navigation panel with a red arrow pointing to the cycle button beside Vol" loading="lazy" />
+                            </a>
+                            <figcaption>The new left-panel cycle button.</figcaption>
+                        </figure>
+                        <p>Copy, move and delete progress windows have been reworked as well. The layout is cleaner, but the more important change is behind the scenes: progress reporting now has a better understanding of the amount of work involved. Operations containing directories and many nested files can therefore provide a more meaningful completion percentage instead of treating an entire folder as a single item.</p>
+                        <figure class="news-illustration news-illustration-progress">
+                            <a href="IMAGES/news/file-operation-progress.jpg" onclick="openLightbox('news/file-operation-progress.jpg', 'Improved file-operation progress window'); return false;" aria-label="Enlarge screenshot of the improved progress window">
+                                <img src="IMAGES/news/file-operation-progress.jpg" width="651" height="525" alt="LightTreeFM copy progress window showing source, destination, item counts, current file and 71 percent completion" loading="lazy" />
+                            </a>
+                            <figcaption>The reworked file-operation progress window.</figcaption>
+                        </figure>
+                        <p>Finally, an archive-related filename bug has been fixed. Files or directories whose names begin with a space are now handled correctly when creating archives.</p>
+                        <p>The next release will therefore be something of a <strong>“not-so-hotfix”</strong>: not an emergency patch, but a focused adjustment built largely around the feedback, suggestions and requests received from users who have tried LightTreeFM and, most importantly, enjoyed using it.</p>
+                        <p class="news-closing">This update is mainly about refinement: correcting an early architectural weakness, removing development baggage, improving progress feedback and polishing everyday usability. It may not be the most visible kind of development work, but it is the kind that makes LightTreeFM stronger and easier to evolve.</p>
+                        <p><a class="text-amber-300 underline hover:text-amber-200" href="https://dsavioni.itch.io/lighttreefm/devlog/1688604/lighttreefm-development-update" target="_blank" rel="noopener noreferrer">Read the original development update on itch.io</a></p>
+                    </article>
+<article id="community-feedback" class="news-article" aria-labelledby="community-feedback-news-title">
+                        <span class="inline-block rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs font-semibold tracking-wide text-amber-300 mb-3">COMMUNITY FEEDBACK</span>
+                        <h2 id="community-feedback-news-title" class="text-lg sm:text-xl font-bold text-white">LightTreeFM – Community Feedback Update: First Improvements Already Implemented</h2>
+                        <p class="news-date">Published on <time datetime="2026-09-27">27 September 2026</time></p>
+                        <p>The first feedback after the Autumn Release has already turned into real improvements.</p>
+                        <p>A LightTreeFM user provided a detailed set of observations after testing the new release on both Workbench and Custom Screen configurations. Several of those suggestions have now been implemented.</p>
+                        <div class="news-passage">
+                            <figure class="news-photo">
+                                <a href="IMAGES/news/left-panel-cycle.jpg" onclick="openLightbox('news/left-panel-cycle.jpg', 'Improved left-panel cycle button'); return false;" aria-label="Enlarge screenshot of the left-panel cycle button">
+                                    <img src="IMAGES/news/left-panel-cycle.jpg" width="663" height="531" alt="Workbench interface with a red arrow pointing to the left-panel cycle button" loading="lazy" />
+                                </a>
+                                <figcaption>The left-panel cycle button.</figcaption>
+                            </figure>
+                            <p>The <strong>left-panel cycle button</strong> has been improved so that its behaviour is clearer and its displayed state better matches what the user is currently seeing, reducing the ambiguity between the current state and the next available one.</p>
+                            <p><strong>Window position and size can now persist across reboots</strong>, making the Save Session behaviour much more useful in everyday use. On the first launch, LightTreeFM also opens in a more Workbench-friendly position, avoiding the Workbench title bar.</p>
+                        </div>
+                        <div class="news-passage">
+                            <figure class="news-photo news-photo-left">
+                                <a href="IMAGES/news/custom-screen.jpg" onclick="openLightbox('news/custom-screen.jpg', 'LightTreeFM Custom Screen title bar'); return false;" aria-label="Enlarge screenshot of the Custom Screen">
+                                    <img src="IMAGES/news/custom-screen.jpg" width="644" height="516" alt="LightTreeFM Custom Screen with the application name and version in the title bar" loading="lazy" />
+                                </a>
+                                <figcaption>The refined Custom Screen title bar.</figcaption>
+                            </figure>
+                            <p>The <strong>Custom Screen experience has also been refined</strong>, with a proper title bar showing the LightTreeFM name and version and providing the expected window controls.</p>
+                        </div>
+                        <div class="news-passage">
+                            <figure class="news-photo">
+                                <a href="IMAGES/news/single-instance.jpg" onclick="openLightbox('news/single-instance.jpg', 'LightTreeFM is already running'); return false;" aria-label="Enlarge screenshot of single-instance detection">
+                                    <img src="IMAGES/news/single-instance.jpg" width="678" height="540" alt="Workbench dialog stating LightTreeFM is already running" loading="lazy" />
+                                </a>
+                                <figcaption>The running instance is detected.</figcaption>
+                            </figure>
+                            <p>Finally, LightTreeFM now uses a <strong>single-instance policy</strong>. Attempting to start another instance no longer risks conflicts with an already active Custom Screen session; the running instance is detected instead.</p>
+                            <p>These may look like small details individually, but they are exactly the kind of refinements that make an application feel more predictable and comfortable in daily use.</p>
+                        </div>
+                        <p>This is also the first example of what I hope will become an important part of LightTreeFM development: <strong>real-world testing, user feedback, and rapid refinement without abandoning compatibility with classic Amiga systems.</strong></p>
+                        <p>Many thanks to the users who are spending their time testing LightTreeFM and reporting these details.</p>
+                        <p class="news-closing"><strong>The next LightTreeFM update will include these improvements together with the first round of post-release fixes.</strong></p>
+                    </article></main>
+<footer class="base"><div class="wrap"><div class="pair"><a href="index.html"><img width="140" src="IMAGES/logo.png" alt="LightTreeFM"></a><a href="https://docs.google.com/forms/d/e/1FAIpQLSf4J2y-cCjuUn6z6jbMKQbcXn7LhNARLKhxj7a7uVICdVhjmQ/viewform?usp=sharing" target="_blank" rel="noopener">Support ↗</a></div><nav><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="videos.html" >Videos</a><a href="news.html" aria-current="page">News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav>            <p class="text-gray-500 max-w-xl mx-auto">
+                Built natively for Commodore Amiga machines (AmigaOS 2.05 to 3.9+, MC68000 through 68060, RTG). Single unified executable with dynamic hardware capability checks.
+            </p>
+            <div class="text-[11px] text-gray-600 pt-4 border-t border-gray-900">
+                Generated from the authentic product documentation and original catalog assets.
+            </div> </div></footer>
+<!-- INTERACTIVE FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 md:p-8 transition-opacity duration-300" onclick="closeLightbox(event)">
+        <!-- Top Bar -->
+        <div class="w-full flex items-center justify-between text-white pb-4 border-b border-gray-800/80" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span id="lightbox-caption" class="text-sm md:text-base font-semibold text-gray-200">Screenshot Preview</span>
+            </div>
+            <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Center Image Display -->
+        <div class="relative flex-1 w-full max-h-[82vh] flex items-center justify-center p-2 my-auto" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged screenshot" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-gray-800" />
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="w-full flex items-center justify-between pt-3 border-t border-gray-800/80 text-xs text-gray-400 font-mono" onclick="event.stopPropagation()">
+            <span>Press <kbd class="px-1.5 py-0.5 rounded bg-gray-800 text-gray-300">ESC</kbd> to close</span>
+            <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-black font-semibold hover:bg-amber-400 transition-colors">Close View</button>
+        </div>
+    </div>
+
+    <!-- CLIENT JAVASCRIPT -->
+    <script>
+        // Image error handler for portable single-file execution
+        function handleImgError(img) {
+            if (img.dataset.fallbackTried) return;
+            img.dataset.fallbackTried = "true";
+            let src = img.getAttribute("src");
+            if (src.startsWith("IMAGES/")) {
+                img.src = src.substring(7);
+            } else {
+                img.src = "IMAGES/" + src;
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Lightbox controller
+        function openLightbox(imgPath, caption) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const captionEl = document.getElementById("lightbox-caption");
+
+            let targetSrc = imgPath.startsWith("IMAGES/") ? imgPath : "IMAGES/" + imgPath;
+            img.src = targetSrc;
+            img.dataset.fallbackTried = "";
+            img.onerror = function() { handleImgError(this); };
+            captionEl.textContent = caption || "LightTreeFM Screenshot";
+            
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target && e.target.closest('#lightbox-img')) return;
+            const modal = document.getElementById("lightbox-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+
+        // Themes tab switcher
+        function switchThemeTab(tabId) {
+            const tabs = ['mosaics', 'dark', 'light'];
+            tabs.forEach(t => {
+                const el = document.getElementById('theme-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        // Scrollspy for active nav link
+        const sectionsElements = document.querySelectorAll("section[id]");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sectionsElements.forEach((section) => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + current) {
+                    item.classList.add("active");
+                }
+            });
+        });
+
+        </script></body></html>

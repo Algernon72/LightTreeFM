@@ -1,0 +1,1061 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Themes — LightTreeFM</title>
+<meta name="description" content="LightTreeFM for classic AmigaOS · Themes">
+<link rel="stylesheet" href="utilities.css">    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #080b12;
+            color: #e2e8f0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+        code, pre, .font-mono {
+            font-family: Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+        }
+        
+        /* Typography legibility enhancements */
+        h1, h2, h3, h4, h5, h6 {
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            letter-spacing: 0;
+            line-height: 1.65;
+        }
+        
+        /* Glassmorphic elements */
+        .glass-nav {
+            background: rgba(8, 11, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Subtle scanline effect on hero banner */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Active navigation highlighting */
+        .nav-item.active {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body id="top"><header class="mast"><div class="wrap bar"><a href="index.html"><img src="IMAGES/logo.png" width="148" alt="LightTreeFM"></a><nav id="menu"><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav><a class="download" href="https://dsavioni.itch.io/lighttreefm" target="_blank" rel="noopener">Download <span>↗</span></a><button aria-controls="menu" aria-expanded="false" id="burger" aria-label="Menu">☰</button></div></header>
+<main class="wrap inner"><a class="tag" href="features.html">← All features</a>    <section id="themes" class="scroll-mt-24 mb-16 md:mb-24">
+        <div class="p-2 sm:p-4 md:p-10 relative">
+
+            <!-- Section Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800/80 pb-6 mb-8 relative z-10">
+                <div class="flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent border border-amber-500/30 flex items-center justify-center font-mono font-extrabold text-lg text-amber-400 shadow-inner">
+                        11
+                    </span>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Workbench Themes & Palette Showcase</h1>
+                    </div>
+                </div>
+                <a href="#top" class="text-xs font-mono text-gray-400 hover:text-amber-400 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-gray-900/80 border border-gray-800 hover:border-amber-500/40">
+                    <span>Top</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </a>
+            </div>
+
+            <!-- Visual Screenshots Showcase (Immediately Visible) -->
+            <div class="relative z-10 mb-8">
+                
+        <div class="mt-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-gray-800 pb-4">
+                <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    Theme Visual Palettes (30 Presets & Horizontal Mosaics)
+                </h4>
+                <div class="inline-flex rounded-xl p-1 bg-[#13192a] border border-gray-800" role="tablist">
+                    <button type="button" onclick="switchThemeTab('mosaics')" id="tab-btn-mosaics" class="theme-tab-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-amber-500 shadow transition-all">Overview Mosaics</button>
+                    <button type="button" onclick="switchThemeTab('dark')" id="tab-btn-dark" class="theme-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">14 Dark Themes</button>
+                    <button type="button" onclick="switchThemeTab('light')" id="tab-btn-light" class="theme-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition-all">14 Light Themes</button>
+                </div>
+            </div>
+
+            <!-- Tab 1: Mosaics (Solo Orizzontali) -->
+            <div id="theme-tab-mosaics" class="grid grid-cols-1 gap-6">
+                
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-[4563/1044] bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/LightTreeFM_palette_mosaic_orizontal.jpg', 'Dark Theme Palettes Mosaic (Horizontal Grid)')">
+            <img src="IMAGES/11 Themes/Dark Themes/LightTreeFM_palette_mosaic_orizontal.jpg" 
+                 alt="Dark Theme Palettes Mosaic (Horizontal Grid)" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Mosaics</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Dark Theme Palettes Mosaic (Horizontal Grid)">Dark Theme Palettes Mosaic (Horizontal Grid)</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Mosaics</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-[4563/1044] bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/LightTreeFM_light_palette_mosaic_horizontal.jpg', 'Light Theme Palettes Mosaic (Horizontal Grid)')">
+            <img src="IMAGES/11 Themes/LightTThemes/LightTreeFM_light_palette_mosaic_horizontal.jpg" 
+                 alt="Light Theme Palettes Mosaic (Horizontal Grid)" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Mosaics</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Light Theme Palettes Mosaic (Horizontal Grid)">Light Theme Palettes Mosaic (Horizontal Grid)</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Mosaics</span>
+        </div>
+    </div>
+    
+            </div>
+
+            <!-- Tab 2: Dark Themes -->
+            <div id="theme-tab-dark" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Blue Steel Dark.jpg', 'Theme: Blue Steel Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Blue Steel Dark.jpg" 
+                 alt="Theme: Blue Steel Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Blue Steel Dark">Theme: Blue Steel Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Cool Slate Dark.jpg', 'Theme: Cool Slate Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Cool Slate Dark.jpg" 
+                 alt="Theme: Cool Slate Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Cool Slate Dark">Theme: Cool Slate Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/CRT Green Dark.jpg', 'Theme: CRT Green Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/CRT Green Dark.jpg" 
+                 alt="Theme: CRT Green Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: CRT Green Dark">Theme: CRT Green Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Current Brown Dark.jpg', 'Theme: Current Brown Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Current Brown Dark.jpg" 
+                 alt="Theme: Current Brown Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Current Brown Dark">Theme: Current Brown Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Dawn Amber Dark.jpg', 'Theme: Dawn Amber Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Dawn Amber Dark.jpg" 
+                 alt="Theme: Dawn Amber Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Dawn Amber Dark">Theme: Dawn Amber Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Graphite Desk Dark.jpg', 'Theme: Graphite Desk Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Graphite Desk Dark.jpg" 
+                 alt="Theme: Graphite Desk Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Graphite Desk Dark">Theme: Graphite Desk Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/High Contrast Dark.jpg', 'Theme: High Contrast Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/High Contrast Dark.jpg" 
+                 alt="Theme: High Contrast Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: High Contrast Dark">Theme: High Contrast Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Low Glare dark.jpg', 'Theme: Low Glare Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Low Glare dark.jpg" 
+                 alt="Theme: Low Glare Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Low Glare Dark">Theme: Low Glare Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Midnight Cyan Dark.jpg', 'Theme: Midnight Cyan Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Midnight Cyan Dark.jpg" 
+                 alt="Theme: Midnight Cyan Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Midnight Cyan Dark">Theme: Midnight Cyan Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/MysticWB Dark.jpg', 'Theme: MysticWB Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/MysticWB Dark.jpg" 
+                 alt="Theme: MysticWB Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: MysticWB Dark">Theme: MysticWB Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Olive Terminal Dark.jpg', 'Theme: Olive Terminal Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Olive Terminal Dark.jpg" 
+                 alt="Theme: Olive Terminal Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Olive Terminal Dark">Theme: Olive Terminal Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Sepia Desk Dark.jpg', 'Theme: Sepia Desk Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Sepia Desk Dark.jpg" 
+                 alt="Theme: Sepia Desk Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Sepia Desk Dark">Theme: Sepia Desk Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Storm Grey Dark.jpg', 'Theme: Storm Grey Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Storm Grey Dark.jpg" 
+                 alt="Theme: Storm Grey Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Storm Grey Dark">Theme: Storm Grey Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/Dark Themes/Warm Amber Dark.jpg', 'Theme: Warm Amber Dark')">
+            <img src="IMAGES/11 Themes/Dark Themes/Warm Amber Dark.jpg" 
+                 alt="Theme: Warm Amber Dark" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Dark Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Warm Amber Dark">Theme: Warm Amber Dark</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Dark Theme</span>
+        </div>
+    </div>
+    
+            </div>
+
+            <!-- Tab 3: Light Themes -->
+            <div id="theme-tab-light" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Artic Paper Light.jpg', 'Theme: Artic Paper Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Artic Paper Light.jpg" 
+                 alt="Theme: Artic Paper Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Artic Paper Light">Theme: Artic Paper Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Blue Porcelain Light.jpg', 'Theme: Blue Porcelain Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Blue Porcelain Light.jpg" 
+                 alt="Theme: Blue Porcelain Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Blue Porcelain Light">Theme: Blue Porcelain Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Classic Ivory Light.jpg', 'Theme: Classic Ivory Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Classic Ivory Light.jpg" 
+                 alt="Theme: Classic Ivory Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Classic Ivory Light">Theme: Classic Ivory Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Cloud Lilac Light.jpg', 'Theme: Cloud Lilac Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Cloud Lilac Light.jpg" 
+                 alt="Theme: Cloud Lilac Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Cloud Lilac Light">Theme: Cloud Lilac Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Golden Paper Light.jpg', 'Theme: Golden Paper Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Golden Paper Light.jpg" 
+                 alt="Theme: Golden Paper Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Golden Paper Light">Theme: Golden Paper Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Lavender Mist Light.jpg', 'Theme: Lavender Mist Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Lavender Mist Light.jpg" 
+                 alt="Theme: Lavender Mist Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Lavender Mist Light">Theme: Lavender Mist Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Mint Studio Light.jpg', 'Theme: Mint Studio Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Mint Studio Light.jpg" 
+                 alt="Theme: Mint Studio Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Mint Studio Light">Theme: Mint Studio Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Mystic Workbench Light.jpg', 'Theme: Mystic Workbench Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Mystic Workbench Light.jpg" 
+                 alt="Theme: Mystic Workbench Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Mystic Workbench Light">Theme: Mystic Workbench Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Ocean Glass Light.jpg', 'Theme: Ocean Glass Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Ocean Glass Light.jpg" 
+                 alt="Theme: Ocean Glass Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Ocean Glass Light">Theme: Ocean Glass Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Pastel Rainbow Light.jpg', 'Theme: Pastel Rainbow Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Pastel Rainbow Light.jpg" 
+                 alt="Theme: Pastel Rainbow Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Pastel Rainbow Light">Theme: Pastel Rainbow Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Rose Paper Light.jpg', 'Theme: Rose Paper Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Rose Paper Light.jpg" 
+                 alt="Theme: Rose Paper Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Rose Paper Light">Theme: Rose Paper Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Sage Desk Light.jpg', 'Theme: Sage Desk Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Sage Desk Light.jpg" 
+                 alt="Theme: Sage Desk Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Sage Desk Light">Theme: Sage Desk Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Sand Stone Light.jpg', 'Theme: Sand Stone Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Sand Stone Light.jpg" 
+                 alt="Theme: Sand Stone Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Sand Stone Light">Theme: Sand Stone Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('11 Themes/LightTThemes/Seafoam Desk Light.jpg', 'Theme: Seafoam Desk Light')">
+            <img src="IMAGES/11 Themes/LightTThemes/Seafoam Desk Light.jpg" 
+                 alt="Theme: Seafoam Desk Light" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Light Theme</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Theme: Seafoam Desk Light">Theme: Seafoam Desk Light</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Light Theme</span>
+        </div>
+    </div>
+    
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Faithful Documentation Extracted from DOCX -->
+            <div class="relative z-10 pt-4 border-t border-gray-800/60">
+                
+
+                <div id="docs-content-themes" class="docs-content mt-4 p-5 md:p-8 rounded-2xl bg-[#0c101c]/75 border border-gray-800/60 docx-content transition-all duration-300">
+                    
+                    <div class="mt-10 mb-4 pb-2 border-b border-gray-800/80 flex items-center gap-3">
+                        <span class="w-2 h-6 bg-gradient-to-b from-amber-400 to-orange-500 rounded-sm"></span>
+                        <h3 class="text-xl md:text-2xl font-bold text-white tracking-tight">Appearance, themes and row presentation</h3>
+                    </div>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        25.1 Classic theme
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Classic uses the active screen&#x27;s normal DrawInfo and Workbench-compatible pens. It is the universal fallback for public, low-colour, V37 and capability-failure paths.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        25.2 Owned-screen Dark themes
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Fourteen named Dark presets are supplied:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">MysticWB Dark;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Current Brown;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Graphite Desk;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Blue Steel;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Cool Slate;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Warm Amber;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Sepia Desk;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Olive Terminal;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">CRT Green;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Low Glare;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">High Contrast;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Midnight Cyan;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Storm Grey;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Dawn Amber.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The family includes semantic roles for window, panel, row, selection, text, fields, buttons, bevels, frames and accents. Custom palette data can be retained within the supported own-screen colour count.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        25.3 Owned-screen Light themes
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Fourteen Light presets are supplied:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Mystic Workbench;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Arctic Paper;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Sage Desk;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Sandstone;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Lavender Mist;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Ocean Glass;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Pastel Rainbow;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Blue Porcelain;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Rose Paper;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Mint Studio;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Golden Paper;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Cloud Lilac;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Seafoam Desk;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Classic Ivory.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Light themes use dark text on controlled pale/mid-light surfaces. Normal text/background pairs are designed around a minimum 4.5:1 contrast target at 8 and 16 colours. White is generally reserved for recessed fields and bevel highlights rather than filling every control.</p>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Dark and Light remember their most recently selected presets independently. Stored palettes are normalised against the validated catalog so an old custom state cannot silently restore a structurally unreadable combination.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        25.4 Row styles
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Alternate colours and dotted separators are independent. On a high-colour P96 or CyberGraphX public screen, alternate rows may use private direct RGB fills. On indexed/public screens, the renderer stays within existing DrawInfo pens and uses a clean one-pixel dotted separator that does not texture the glyph area. Owned screens can use theme-matched row roles and additional row tone/preset settings through the underlying appearance model.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        25.5 Public-screen safety
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">LightTreeFM does not rewrite public Workbench palettes as an implicit side effect of opening a window. Earlier experimental public palette/theme paths are normalised back to Classic in the current Preferences UI. Public RTG drawing is ownership-neutral: no LoadRGB, speculative pen leasing or palette restoration is required for ordinary operation.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+<div class="pair"><a href="features.html">All features</a><a href="volumes.html">Next · Volumes →</a></div></main>
+<footer class="base"><div class="wrap"><div class="pair"><a href="index.html"><img width="140" src="IMAGES/logo.png" alt="LightTreeFM"></a><a href="https://docs.google.com/forms/d/e/1FAIpQLSf4J2y-cCjuUn6z6jbMKQbcXn7LhNARLKhxj7a7uVICdVhjmQ/viewform?usp=sharing" target="_blank" rel="noopener">Support ↗</a></div><nav><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav>            <p class="text-gray-500 max-w-xl mx-auto">
+                Built natively for Commodore Amiga machines (AmigaOS 2.05 to 3.9+, MC68000 through 68060, RTG). Single unified executable with dynamic hardware capability checks.
+            </p>
+            <div class="text-[11px] text-gray-600 pt-4 border-t border-gray-900">
+                Generated from the authentic product documentation and original catalog assets.
+            </div> </div></footer>
+<!-- INTERACTIVE FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 md:p-8 transition-opacity duration-300" onclick="closeLightbox(event)">
+        <!-- Top Bar -->
+        <div class="w-full flex items-center justify-between text-white pb-4 border-b border-gray-800/80" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span id="lightbox-caption" class="text-sm md:text-base font-semibold text-gray-200">Screenshot Preview</span>
+            </div>
+            <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Center Image Display -->
+        <div class="relative flex-1 w-full max-h-[82vh] flex items-center justify-center p-2 my-auto" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged screenshot" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-gray-800" />
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="w-full flex items-center justify-between pt-3 border-t border-gray-800/80 text-xs text-gray-400 font-mono" onclick="event.stopPropagation()">
+            <span>Press <kbd class="px-1.5 py-0.5 rounded bg-gray-800 text-gray-300">ESC</kbd> to close</span>
+            <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-black font-semibold hover:bg-amber-400 transition-colors">Close View</button>
+        </div>
+    </div>
+
+    <!-- CLIENT JAVASCRIPT -->
+    <script>
+        // Image error handler for portable single-file execution
+        function handleImgError(img) {
+            if (img.dataset.fallbackTried) return;
+            img.dataset.fallbackTried = "true";
+            let src = img.getAttribute("src");
+            if (src.startsWith("IMAGES/")) {
+                img.src = src.substring(7);
+            } else {
+                img.src = "IMAGES/" + src;
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Lightbox controller
+        function openLightbox(imgPath, caption) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const captionEl = document.getElementById("lightbox-caption");
+
+            let targetSrc = imgPath.startsWith("IMAGES/") ? imgPath : "IMAGES/" + imgPath;
+            img.src = targetSrc;
+            img.dataset.fallbackTried = "";
+            img.onerror = function() { handleImgError(this); };
+            captionEl.textContent = caption || "LightTreeFM Screenshot";
+            
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target && e.target.closest('#lightbox-img')) return;
+            const modal = document.getElementById("lightbox-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+
+        // Themes tab switcher
+        function switchThemeTab(tabId) {
+            const tabs = ['mosaics', 'dark', 'light'];
+            tabs.forEach(t => {
+                const el = document.getElementById('theme-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        // Scrollspy for active nav link
+        const sectionsElements = document.querySelectorAll("section[id]");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sectionsElements.forEach((section) => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + current) {
+                    item.classList.add("active");
+                }
+            });
+        });
+
+        </script></body></html>

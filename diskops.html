@@ -1,0 +1,474 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disk Ops & ADF — LightTreeFM</title>
+<meta name="description" content="LightTreeFM for classic AmigaOS · Disk Ops & ADF">
+<link rel="stylesheet" href="utilities.css">    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #080b12;
+            color: #e2e8f0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.6;
+        }
+        code, pre, .font-mono {
+            font-family: Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+        }
+        
+        /* Typography legibility enhancements */
+        h1, h2, h3, h4, h5, h6 {
+            letter-spacing: -0.01em;
+        }
+        p, li {
+            letter-spacing: 0;
+            line-height: 1.65;
+        }
+        
+        /* Glassmorphic elements */
+        .glass-nav {
+            background: rgba(8, 11, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Subtle scanline effect on hero banner */
+        .scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080b12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Active navigation highlighting */
+        .nav-item.active {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+    </style><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
+<body id="top"><header class="mast"><div class="wrap bar"><a href="index.html"><img src="IMAGES/logo.png" width="148" alt="LightTreeFM"></a><nav id="menu"><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav><a class="download" href="https://dsavioni.itch.io/lighttreefm" target="_blank" rel="noopener">Download <span>↗</span></a><button aria-controls="menu" aria-expanded="false" id="burger" aria-label="Menu">☰</button></div></header>
+<main class="wrap inner"><a class="tag" href="features.html">← All features</a>    <section id="diskops" class="scroll-mt-24 mb-16 md:mb-24">
+        <div class="p-2 sm:p-4 md:p-10 relative">
+
+            <!-- Section Header -->
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800/80 pb-6 mb-8 relative z-10">
+                <div class="flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-transparent border border-amber-500/30 flex items-center justify-center font-mono font-extrabold text-lg text-amber-400 shadow-inner">
+                        07
+                    </span>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Disk Operations & ADF Image Tools</h1>
+                    </div>
+                </div>
+                <a href="#top" class="text-xs font-mono text-gray-400 hover:text-amber-400 transition-colors flex items-center gap-1.5 py-1.5 px-3 rounded-lg bg-gray-900/80 border border-gray-800 hover:border-amber-500/40">
+                    <span>Top</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </a>
+            </div>
+
+            <!-- Visual Screenshots Showcase (Immediately Visible) -->
+            <div class="relative z-10 mb-8">
+                
+        <div class="mt-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('7 Disk Operations/ADF OPS.jpg', 'ADF Media Operations (Floppy to ADF Image / ADF to Floppy)')">
+            <img src="IMAGES/7 Disk Operations/ADF OPS.jpg" 
+                 alt="ADF Media Operations (Floppy to ADF Image / ADF to Floppy)" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">ADF Ops</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="ADF Media Operations (Floppy to ADF Image / ADF to Floppy)">ADF Media Operations (Floppy to ADF Image / ADF to Floppy)</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">ADF Ops</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('7 Disk Operations/DiskOPs FOrmat.jpg', 'Native Floppy Disk Formatting, FFS Volume &amp; Verification')">
+            <img src="IMAGES/7 Disk Operations/DiskOPs FOrmat.jpg" 
+                 alt="Native Floppy Disk Formatting, FFS Volume &amp; Verification" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Format Floppy</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Native Floppy Disk Formatting, FFS Volume &amp; Verification">Native Floppy Disk Formatting, FFS Volume &amp; Verification</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Format Floppy</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('7 Disk Operations/copy disk.jpg', 'Track-by-Track High-Speed Floppy Copy with Swap Guidance')">
+            <img src="IMAGES/7 Disk Operations/copy disk.jpg" 
+                 alt="Track-by-Track High-Speed Floppy Copy with Swap Guidance" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">Disk Copy</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="Track-by-Track High-Speed Floppy Copy with Swap Guidance">Track-by-Track High-Speed Floppy Copy with Swap Guidance</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">Disk Copy</span>
+        </div>
+    </div>
+    
+    <div class="group relative rounded-2xl overflow-hidden bg-[#0c101c]/70 border border-gray-800/90 hover:border-amber-500/50 transition-all duration-300 shadow-lg hover:shadow-amber-500/10 flex flex-col ">
+        <div class="relative overflow-hidden cursor-zoom-in aspect-video bg-transparent" onclick="openLightbox('7 Disk Operations/adf exploding.jpg', 'ADF Virtual Image Browsing as Transparent Subtree')">
+            <img src="IMAGES/7 Disk Operations/adf exploding.jpg" 
+                 alt="ADF Virtual Image Browsing as Transparent Subtree" 
+                 loading="lazy"
+                 onerror="handleImgError(this)"
+                 class="w-full h-full object-contain p-1 group-hover:scale-[1.01] transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5">
+                <span class="text-xs text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 font-medium">
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+                    Click to enlarge
+                </span>
+                <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500 text-black uppercase">ADF Tree Browser</span>
+            </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 border-t border-gray-800/80 bg-black/20">
+            <p class="text-xs md:text-sm font-medium text-gray-300 truncate" title="ADF Virtual Image Browsing as Transparent Subtree">ADF Virtual Image Browsing as Transparent Subtree</p>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800/50 whitespace-nowrap">ADF Tree Browser</span>
+        </div>
+    </div>
+    
+            </div>
+        </div>
+        
+            </div>
+
+            <!-- Faithful Documentation Extracted from DOCX -->
+            <div class="relative z-10 pt-4 border-t border-gray-800/60">
+                
+
+                <div id="docs-content-diskops" class="docs-content mt-4 p-5 md:p-8 rounded-2xl bg-[#0c101c]/75 border border-gray-800/60 docx-content transition-all duration-300">
+                    
+                    <div class="mt-10 mb-4 pb-2 border-b border-gray-800/80 flex items-center gap-3">
+                        <span class="w-2 h-6 bg-gradient-to-b from-amber-400 to-orange-500 rounded-sm"></span>
+                        <h3 class="text-xl md:text-2xl font-bold text-white tracking-tight">Disk Operations</h3>
+                    </div>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Drive and volume controls
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The Disk Operations helper provides a compact native interface for standard floppy drives, normally DF0: and DF1:. The Volume field is edited directly, accepts up to 30 characters, rejects DOS path separators, accepts with Return and restores the previous value with Esc. It does not try to open an NDOS disk through an ASL requester merely to edit the label.</p>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Native floppy format
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Formatting supports:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">an Amiga FFS volume;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">user-selected volume name;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">optional standard Trashcan drawer and icon;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">one complete DD cylinder per device request;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">optional read-back comparison of every cylinder;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">live cylinder grid, percentage and stage status;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">cancellation between device requests;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">Retry/Cancel after write, flush, read or compare errors;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">final filesystem initialisation through dos.library/Format.</div>
+                    </li>
+</ul>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Check and clean
+                    </h4>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">CheckDisk</strong> reads the medium and reports bad/problem areas without intentionally erasing it.</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1"><strong class="text-white font-semibold">Clean</strong> rewrites the selected disk with empty data and is destructive.</div>
+                    </li>
+</ul>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        Disk copy
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Disk Copy supports:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">source and destination drive selection;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">same-drive copy with guided source/destination disk swaps;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">optional destination format;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">optional read-back verification;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">a configurable temporary path, allowing a hard disk drawer to replace RAM storage on low-memory systems;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">progress and cancellation at safe boundaries;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">explicit destination confirmation.</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">Hard-disk and partition formatting is shown as disabled by design. LightTreeFM does not expose a misleading or insufficiently safe implementation for those devices.</p>
+
+                    <div class="mt-10 mb-4 pb-2 border-b border-gray-800/80 flex items-center gap-3">
+                        <span class="w-2 h-6 bg-gradient-to-b from-amber-400 to-orange-500 rounded-sm"></span>
+                        <h3 class="text-xl md:text-2xl font-bold text-white tracking-tight">ADF features</h3>
+                    </div>
+
+                    <h4 class="text-base md:text-lg font-semibold text-amber-400/95 mt-7 mb-2.5 flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        ADF media operations
+                    </h4>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">The ADF helper supports the standard 901,120-byte image of an Amiga double- density floppy:</p>
+<ul class="space-y-2.5 my-3 pl-1 text-gray-300">
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">create an ADF from DF0: or DF1:;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">select the destination file;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">write a selected or requested ADF back to floppy;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">optionally verify each written cylinder;</div>
+                    </li>
+
+                    <li class="flex items-start gap-2.5 text-sm md:text-base leading-relaxed">
+                        <svg class="w-2 h-2 text-sky-400 mt-1.5 flex-shrink-0" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
+                        <div class="flex-1">show cylinder, percentage and status progress;</div>
+                    </li>
+</ul>
+<p class="text-gray-300/90 text-sm md:text-[15px] leading-relaxed my-3 font-normal">confirm before overwriting destination media.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+<div class="pair"><a href="features.html">All features</a><a href="associations.html">Next · Associations →</a></div></main>
+<footer class="base"><div class="wrap"><div class="pair"><a href="index.html"><img width="140" src="IMAGES/logo.png" alt="LightTreeFM"></a><a href="https://docs.google.com/forms/d/e/1FAIpQLSf4J2y-cCjuUn6z6jbMKQbcXn7LhNARLKhxj7a7uVICdVhjmQ/viewform?usp=sharing" target="_blank" rel="noopener">Support ↗</a></div><nav><a href="index.html" >Home</a><a href="features.html" aria-current="page">Features</a><a href="videos.html" >Videos</a><a href="news.html" >News</a><a href="requirements.html" >Requirements</a><a href="about.html" >About</a></nav>            <p class="text-gray-500 max-w-xl mx-auto">
+                Built natively for Commodore Amiga machines (AmigaOS 2.05 to 3.9+, MC68000 through 68060, RTG). Single unified executable with dynamic hardware capability checks.
+            </p>
+            <div class="text-[11px] text-gray-600 pt-4 border-t border-gray-900">
+                Generated from the authentic product documentation and original catalog assets.
+            </div> </div></footer>
+<!-- INTERACTIVE FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col items-center justify-between p-4 md:p-8 transition-opacity duration-300" onclick="closeLightbox(event)">
+        <!-- Top Bar -->
+        <div class="w-full flex items-center justify-between text-white pb-4 border-b border-gray-800/80" onclick="event.stopPropagation()">
+            <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
+                <span id="lightbox-caption" class="text-sm md:text-base font-semibold text-gray-200">Screenshot Preview</span>
+            </div>
+            <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Center Image Display -->
+        <div class="relative flex-1 w-full max-h-[82vh] flex items-center justify-center p-2 my-auto" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged screenshot" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl border border-gray-800" />
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="w-full flex items-center justify-between pt-3 border-t border-gray-800/80 text-xs text-gray-400 font-mono" onclick="event.stopPropagation()">
+            <span>Press <kbd class="px-1.5 py-0.5 rounded bg-gray-800 text-gray-300">ESC</kbd> to close</span>
+            <button type="button" onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-amber-500 text-black font-semibold hover:bg-amber-400 transition-colors">Close View</button>
+        </div>
+    </div>
+
+    <!-- CLIENT JAVASCRIPT -->
+    <script>
+        // Image error handler for portable single-file execution
+        function handleImgError(img) {
+            if (img.dataset.fallbackTried) return;
+            img.dataset.fallbackTried = "true";
+            let src = img.getAttribute("src");
+            if (src.startsWith("IMAGES/")) {
+                img.src = src.substring(7);
+            } else {
+                img.src = "IMAGES/" + src;
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        // Lightbox controller
+        function openLightbox(imgPath, caption) {
+            const modal = document.getElementById("lightbox-modal");
+            const img = document.getElementById("lightbox-img");
+            const captionEl = document.getElementById("lightbox-caption");
+
+            let targetSrc = imgPath.startsWith("IMAGES/") ? imgPath : "IMAGES/" + imgPath;
+            img.src = targetSrc;
+            img.dataset.fallbackTried = "";
+            img.onerror = function() { handleImgError(this); };
+            captionEl.textContent = caption || "LightTreeFM Screenshot";
+            
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target && e.target.closest('#lightbox-img')) return;
+            const modal = document.getElementById("lightbox-modal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+        });
+
+        // Themes tab switcher
+        function switchThemeTab(tabId) {
+            const tabs = ['mosaics', 'dark', 'light'];
+            tabs.forEach(t => {
+                const el = document.getElementById('theme-tab-' + t);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tabId) {
+                    el.classList.remove('hidden');
+                    btn.classList.add('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    el.classList.add('hidden');
+                    btn.classList.remove('active', 'bg-amber-500', 'text-white', 'shadow');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+        }
+
+        // Scrollspy for active nav link
+        const sectionsElements = document.querySelectorAll("section[id]");
+        const navItems = document.querySelectorAll(".nav-item");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sectionsElements.forEach((section) => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + current) {
+                    item.classList.add("active");
+                }
+            });
+        });
+
+        </script></body></html>

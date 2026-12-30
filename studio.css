@@ -1,0 +1,88 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#faf8f3;font:16px/1.6 Arial,sans-serif;--accent:#ff763d}
+.wrap{width:min(88%,1380px);margin:auto}
+.mast,.base{background:#101010;color:white}
+.mast{position:relative;z-index:10;border-bottom:1px solid #ffffff20}
+.bar,.bar nav,.pair,.actions,.actions a,.slidebar,.base nav,.tile h2,.download,.tag{display:flex;align-items:center}
+.bar,.pair{justify-content:space-between}
+.bar{height:86px;font-size:14px;font-weight:600}
+.bar nav,.base nav{gap:clamp(18px,2.4vw,48px)}
+.mast a,.base a,.story .back,.pair a,.detailsHome a{color:inherit;text-decoration:none}
+.bar nav a[aria-current],.bar nav a:hover,.pair a:hover,.base a:hover,.detailsHome a:hover,.story .back:hover{color:var(--accent)}
+.download,.primary{gap:22px;border-radius:60px;padding:12px 24px;font-weight:700}
+.download{border:1px solid #ffffff75}
+.download span,.primary span{font-size:21px;line-height:1}
+.download:hover,.primary{background:var(--accent);color:#110e09;border-color:transparent}
+.primary:hover,.slidebar button:hover{background:white;color:#111}
+#burger{display:none}
+html{scrollbar-gutter:stable}
+.stage{position:relative;display:flex;flex-direction:column;min-height:min(46.72vw,841px);isolation:isolate;overflow:hidden;background:#0d0d0d;border-bottom:1px solid #ffffff24}
+.scene{position:absolute;inset:0 0 0 auto;width:min(70vw,1260px);background:url("IMAGES/LightTreeFM.png") right center / contain no-repeat;z-index:-2}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0d,transparent 32%),linear-gradient(0deg,#0d0d0de6,transparent 30%,transparent 95%,#0d0d0d55)}
+.introText{padding:clamp(72px,7vw,124px) 0 54px}
+.tag{gap:13px;font:600 12px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:26px}
+.tag:before{content:"";width:32px;height:2px;background:currentColor}
+.introText h1,.headline{font-weight:600;letter-spacing:-.072em;line-height:.96;color:#fff;margin:0}
+.introText h1{width:min(40vw,640px);font-size:clamp(44px,5.1vw,84px);line-height:1.04;letter-spacing:-.055em;margin-bottom:38px;text-wrap:balance}
+
+.introText em{white-space:nowrap;font-family:Georgia,serif;font-weight:400;color:var(--accent);letter-spacing:-.07em}
+
+.actions{gap:32px;font-size:15px;font-weight:bold}
+.actions i,.slidebar button{display:grid;place-items:center;border:1px solid #ffffff60;border-radius:50%;width:44px;height:44px}
+.actions i{font:13px Arial;padding-left:2px;margin-right:12px}
+.actions a:hover i{color:var(--accent)}
+.primary{padding:16px 25px}
+.slidebar{margin-block:0;gap:10px;padding-bottom:34px}
+.slidebar button{font-size:22px;background:#10101050}
+.slidebar output{margin-left:14px;font:13px monospace;letter-spacing:2px}
+.zoom{margin-left:auto}
+.inner{padding:70px 0 95px}
+.headline{font-size:clamp(36px,4.6vw,80px)}
+.headline span,.tile small,.tile:hover span{color:var(--accent)}
+.pair{gap:18px;flex-wrap:wrap;font-weight:bold}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 24px;margin-top:45px}
+.tile div{aspect-ratio:1.55;overflow:hidden;background:#372617;border-radius:14px;display:grid;place-items:center}
+.tile:nth-child(3n+2) div{background:#233039}
+.tile:nth-child(3n) div{background:#292c20}
+.tile img{width:85%;max-height:88%;object-fit:contain;filter:drop-shadow(0 10px 12px #0006);transition:.4s}
+.tile:hover img{transform:scale(1.08)}
+.tile h2{gap:14px;font-size:21px;margin-top:15px;font-weight:bold}
+.tile small{font:13px monospace}
+.tile span{margin-left:auto}
+.detailsHome{display:grid;grid-template-columns:1.3fr 1fr;gap:6vw;align-items:center;border-top:1px solid #333;margin-top:70px;padding-top:68px}
+.detailsHome p{font-size:20px;margin-bottom:20px;color:#ccc}
+.base{padding:36px 0;border-top:1px solid #333}
+.base nav{flex-wrap:wrap;margin:26px 0;font-size:14px}
+.base p,.base .text-gray-600{margin:10px 0;color:#aaa;font-size:13px}
+.story article,#videos article{background:#191919;border-color:#393939}
+.journal{max-width:900px}
+.news-article{display:flow-root;margin-top:48px;padding-top:44px;border-top:1px solid #393939}
+.news-article h2{font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.04em}
+.journal .news-article p:not(.news-date){font-size:17px;line-height:1.75;text-align:left}
+.journal .news-date{margin-bottom:26px;font-size:14px}
+.story h2,.story .eyebrow,.inner .text-amber-400{color:var(--accent)}
+.inner section{margin-bottom:40px}
+.inner h1:not(.headline){letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){main,.swap{animation:appear .5s ease-out} @keyframes appear{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:980px){
+.bar nav{display:none;position:absolute;inset:100% 0 auto;background:#111;padding:26px}
+.bar nav.open{display:grid}
+#burger{display:block;font-size:24px;margin-left:20px}
+.download{margin-left:auto}
+.tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+.bar{height:70px}.bar img{width:108px}.download{font-size:13px;padding:9px 14px;gap:7px}
+.scene{inset:auto 0 0;width:100%;height:66.73vw;background-position:center}
+.scene:after{background:linear-gradient(#0d0d0d44,transparent 8%,transparent 65%,#0d0d0d)}
+.introText{padding:48px 0 55vw}.introText h1{width:100%;font-size:10vw;margin-bottom:24px}
+
+.actions{gap:16px;font-size:13px;flex-wrap:wrap}.primary{padding:12px 15px;gap:8px}.actions i{width:32px;height:32px;margin-right:6px}
+.tiles,.detailsHome{grid-template-columns:1fr}
+.tag{font-size:10px;letter-spacing:1.4px;margin-bottom:18px}
+.inner{padding:42px 0}.slidebar{padding-bottom:18px}.tiles{margin-top:24px}
+}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 71%,#0d0d0d66 84%,#0d0d0d 100%),linear-gradient(0deg,#0d0d0d 5%,#0d0d0df5 13%,transparent 23%)}
+.scene.swap:after{background:linear-gradient(90deg,#0d0d0d 2%,#0d0d0df0 16%,transparent 60%),linear-gradient(0deg,#0d0d0d,transparent 35%)}
+@media(max-width:760px){.scene.swap:after{background:linear-gradient(#0d0d0d,transparent 35%,transparent 60%,#0d0d0d)}}
+

@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://algernon72.github.io/LightTreeFM/</loc>
-  </url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/about.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/archives.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/assigns.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/associations.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/bookmarks.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/diskops.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/features.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/news.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/overview.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/preferences.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/properties.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/rename.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/requirements.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/themes.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/treeduo.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/videos.html</loc></url>
+  <url><loc>https://algernon72.github.io/LightTreeFM/volumes.html</loc></url>
 </urlset>
